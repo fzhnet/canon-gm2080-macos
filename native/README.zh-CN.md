@@ -28,7 +28,7 @@
 从 [Releases](../../releases/latest) 下载 `.pkg`，然后：
 
 ```bash
-sudo installer -pkg CanonGM2080Native-1.0.1.pkg -target /
+sudo installer -pkg CanonGM2080Native-1.0.2.pkg -target /
 ./add-printer.sh 192.168.1.50                        # 你的打印机地址
 ./add-printer.sh 192.168.1.50 Office_Mono            # ...指定队列名
 ./add-printer.sh 192.168.1.50 Office_GM4070 gm4000   # ...再指定机型系列
@@ -51,6 +51,12 @@ sudo installer -pkg CanonGM2080Native-1.0.1.pkg -target /
 /Library/Printers/canon-gm2080/rastertocanonijgm     页面渲染
 /Library/Printers/canon-gm2080/cmdtocanonijgm        维护功能
 /Library/Printers/PPDs/Contents/Resources/canongm{2000,2080,4000,4080}-native.ppd
+```
+
+升级已有的原生队列时，CUPS 会保留原先的 PPD 副本。安装新版包后，用下面的命令更新该队列的翻页设置。将队列名和 PPD 型号换成自己的。
+
+```bash
+lpadmin -p Canon_GM2080_series -P /Library/Printers/PPDs/Contents/Resources/canongm2080-native.ppd
 ```
 
 ## 维护功能

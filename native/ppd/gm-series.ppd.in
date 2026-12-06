@@ -10,7 +10,7 @@
 *% Resolution options across Canon's own canongm2000/2080/4000/4080 PPDs
 *% yields zero differences.  Only the identity strings below vary.
 *FormatVersion: "4.3"
-*FileVersion: "1.0"
+*FileVersion: "1.0.2"
 *LanguageVersion: English
 *LanguageEncoding: ISOLatin1
 *PCFileName: "CN@SERIES@.PPD"
@@ -31,6 +31,8 @@
 *DefaultColorSpace: RGB
 *cupsVersion: 2.4
 *cupsModelNumber: 0
+*% The GM paper path needs a rotated back image for long-edge binding.
+*cupsBackSide: Rotated
 *cupsFilter: "application/vnd.cups-raster 0 /Library/Printers/canon-gm2080/rastertocanonijgm"
 *cupsFilter: "application/vnd.cups-command 0 /Library/Printers/canon-gm2080/cmdtocanonijgm"
 

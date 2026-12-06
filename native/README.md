@@ -28,7 +28,7 @@ how to report a model: [docs/models.md](docs/models.md).
 ## Install
 
 ```bash
-sudo installer -pkg dist/CanonGM2080Native-1.0.1.pkg -target /
+sudo installer -pkg dist/CanonGM2080Native-1.0.2.pkg -target /
 ./add-printer.sh 192.168.1.50                        # your printer's address
 ./add-printer.sh 192.168.1.50 Office_Mono             # ...with a queue name
 ./add-printer.sh 192.168.1.50 Office_GM4070 gm4000    # ...and another series
@@ -44,6 +44,12 @@ Installs two filters and one PPD per series:
 /Library/Printers/canon-gm2080/rastertocanonijgm     page rendering
 /Library/Printers/canon-gm2080/cmdtocanonijgm        maintenance
 /Library/Printers/PPDs/Contents/Resources/canongm{2000,2080,4000,4080}-native.ppd
+```
+
+Existing queues retain their own PPD. After installing an updated package, refresh the native queue with its matching model PPD. Substitute the queue name and model used on your Mac.
+
+```bash
+lpadmin -p Canon_GM2080_series -P /Library/Printers/PPDs/Contents/Resources/canongm2080-native.ppd
 ```
 
 ## Maintenance

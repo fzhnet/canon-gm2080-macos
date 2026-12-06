@@ -45,7 +45,7 @@ Not Supported，AirPrint 也不支持。本项目就是为此写的。
 从 [Releases](../../releases/latest) 下载安装包，然后：
 
 ```bash
-sudo installer -pkg CanonGM2080Native-1.0.1.pkg -target /
+sudo installer -pkg CanonGM2080Native-1.0.2.pkg -target /
 ./native/add-printer.sh <打印机IP>
 ```
 
@@ -53,7 +53,7 @@ sudo installer -pkg CanonGM2080Native-1.0.1.pkg -target /
 
 ```bash
 cd native && ./build.sh
-sudo installer -pkg dist/CanonGM2080Native-1.0.1.pkg -target /
+sudo installer -pkg dist/CanonGM2080Native-1.0.2.pkg -target /
 ./add-printer.sh <打印机IP>
 ```
 
