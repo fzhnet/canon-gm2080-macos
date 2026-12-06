@@ -82,6 +82,13 @@ ships for. This driver instead resolves the setting from the PPD
 translates the IPP `sides` spellings) and stamps `Duplex`/`Tumble` into each
 page header on the way out, so the header agrees with the command block.
 
+The PPD also declares `*cupsBackSide: Rotated`. With two distinct portrait
+pages, macOS generated identical back-side pixels for both binding edges
+when this attribute was absent. With it, cgpdftoraster rotates the back
+image 180 degrees for long-edge jobs. Short-edge and one-sided jobs retain
+their original orientation. Existing CUPS queues keep a private PPD copy,
+so they need the updated PPD as well.
+
 Media is different: `cupsPageSizeName` and `MediaType` *are* populated by
 cgpdftoraster, so the header remains a usable fallback for those.
 
